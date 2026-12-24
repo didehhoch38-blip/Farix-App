@@ -17,10 +17,10 @@ Une fois la clé activée, le nom « Farix Pro » s'affiche en haut, et la date 
 ## Questions
 
 **Puis-je utiliser ma clé sur plusieurs ordinateurs ?**
-Non, chaque clé est faite pour un seul ordinateur. Pour une société, envoyez le code de chaque ordinateur : vous recevrez une clé pour chacun.
+Non, chaque clé est faite pour un seul appareil, ordinateur ou téléphone. Pour une société, envoyez le code de chacun : vous recevrez une clé par appareil.
 
 **Que contient le code de l'ordinateur ?**
-Huit lettres et chiffres calculés à partir d'un numéro de Windows. Il ne contient ni votre nom, ni vos fichiers.
+Huit lettres et chiffres calculés à partir d'un numéro de Windows ou, sur les autres appareils, d'un numéro tiré au hasard. Il ne contient ni votre nom, ni vos fichiers.
 
 **Faut-il internet ?**
 Non. La clé se vérifie sur votre ordinateur, et Farix n'envoie rien.

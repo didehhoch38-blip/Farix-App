@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Farix</title>
+<meta name="description" content="Convertir et modifier ses PDF sur Mac, Linux, Android et iPhone. Les fichiers restent sur l'appareil.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b1d22" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Farix">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/192.png">
+<link rel="apple-touch-icon" href="icones/180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript>Farix a besoin de JavaScript pour fonctionner.</noscript>
+
+<main id="accueil">
+  <header><svg viewBox="0 0 411 310" aria-hidden="true"><path d="M1,222 L65,156 C92,130 122,124 149,124 L261,124 C282,124 296,115 308,103 L410,0 L149,0 C95,2 52,40 37,87 Z M13,309 L100,221 C114,207 130,199 150,199 L269,199 L181,288 C167,302 151,309 133,309 Z"/></svg><div><h1 id="marque">Farix</h1><p>Your Files. Your Freedom.</p></div></header>
+  <p class="doux" id="question">Choisissez un outil. Vos fichiers restent sur cet appareil.</p>
+  <div class="colonnes"><section><h2>Convertir</h2><div id="convertir"></div></section><section><h2>Travailler un PDF</h2><div id="travailler"></div></section></div>
+  <p class="doux petit">Word en PDF et PowerPoint en PDF existent seulement dans <a href="../">Farix pour Windows</a>.</p>
+  <div id="installer" hidden><button type="button" id="poser">Installer Farix sur cet appareil</button><p class="doux petit" id="poserAide"></p></div>
+  <footer><span id="etat"></span><button type="button" class="lien" id="licence"></button></footer>
+</main>
+
+<main id="travail" hidden>
+  <button type="button" class="lien retour" data-retour>&#8249; Tous les outils</button>
+  <div class="titre"><h1 id="titre"></h1><button type="button" class="lien" id="ajouter">Ajouter</button></div>
+  <label id="depot"><input type="file" id="choix"><strong id="invite"></strong><span class="bouton">Choisir</span></label>
+  <ul id="liste"></ul>
+  <form id="reglages" hidden><div id="options"></div><p id="souci" role="alert"></p><button class="principal" id="lancer"></button></form>
+</main>
+
+<main id="encours" hidden><h1 id="encoursTitre">Un instant…</h1><p id="etape" role="status"></p><progress></progress><button type="button" id="arreter">Arrêter</button></main>
+
+<main id="bilan" hidden>
+  <h1 id="bilanTitre" tabindex="-1"></h1>
+  <ul id="resultats"></ul>
+  <div id="bilanTous" class="rang"></div>
+  <div id="bilanLicence"></div>
+  <button type="button" data-retour>Tous les outils</button>
+</main>
+
+<main id="edition" hidden>
+  <div class="barre">
+    <button type="button" id="edFermer">Fermer</button>
+    <div id="edOutils" role="radiogroup" aria-label="Outils"></div>
+    <button type="button" class="principal" id="edFinir">Enregistrer</button>
+  </div>
+  <div class="barre" id="edReglages"><label>Taille <select id="edTaille"><option>8</option><option>10</option><option selected>12</option><option>14</option><option>18</option><option>24</option><option>36</option></select></label><span id="edCouleurs" role="radiogroup" aria-label="Couleur"></span><span class="doux petit" id="edAide"></span></div>
+  <div id="edZone"><div id="edFeuille"><canvas id="edPage"></canvas><div id="edCouche"></div></div></div>
+  <div class="barre bas"><button type="button" id="edAvant" aria-label="Page précédente">&#8249;</button><span id="edNumero"></span><button type="button" id="edApres" aria-label="Page suivante">&#8250;</button><span class="pousse"></span><button type="button" id="edTourner">Tourner</button><button type="button" id="edMonter">Avancer</button><button type="button" id="edDescendre">Reculer</button><button type="button" id="edRetirer">Retirer la page</button><button type="button" id="edAnnuler">Annuler</button></div>
+</main>
+
+<dialog id="dLicence"><form method="dialog"><h1 id="dTitre"></h1><p id="dTexte"></p>
+  <div class="rang"><span>Code de cet appareil</span><output id="dCode"></output><button type="button" id="dCopier">Copier</button></div>
+  <label>Votre clé<textarea id="dCle" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></label><p id="dSouci" role="alert"></p>
+  <div class="rang bout"><button type="button" id="dAcheter"></button><span class="pousse"></span><button value="non">Fermer</button><button type="button" class="principal" id="dActiver">Activer</button></div></form></dialog>
+
+<dialog id="dAchat"><form method="dialog"><h1 id="aTitre"></h1><p>Complétez ce message et envoyez-le à cette adresse. Vous recevrez le prix, puis votre clé.</p>
+  <p><strong id="aAdresse"></strong></p><label>Message<textarea id="aTexte" rows="9"></textarea></label><p id="aDit" role="status"></p>
+  <div class="rang bout"><button value="non">Fermer</button><button type="button" id="aCopier">Copier le message</button><button type="button" class="principal" id="aOuvrir">Ouvrir mon e-mail</button></div></form></dialog>
+
+<script type="module" src="farix.js"></script>
+</body>
+</html>

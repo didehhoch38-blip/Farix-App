@@ -2,9 +2,9 @@
 <h1 align="center">Farix</h1>
 <p align="center"><em>Your Files. Your Freedom.</em></p>
 
-Farix convertit vos fichiers et s'occupe de vos PDF, sur Windows. Un seul petit fichier à télécharger, rien à installer, et vos documents ne quittent jamais votre ordinateur.
+Farix convertit vos fichiers et s'occupe de vos PDF, sur Windows, Mac, Linux, Android et iPhone. Vos documents ne quittent jamais votre appareil.
 
-**[Télécharger Farix.exe](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix.exe)** · [Toutes les versions](https://github.com/didehhoch38-blip/Farix-App/releases)
+**[Télécharger pour Windows](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix.exe)** · **[Ouvrir sur Mac, Linux, Android ou iPhone](https://didehhoch38-blip.github.io/Farix-App/app/)** · [Toutes les versions](https://github.com/didehhoch38-blip/Farix-App/releases)
 
 ![L'accueil de Farix](docs/images/accueil.png)
 
@@ -22,7 +22,7 @@ Tous les outils marchent tout de suite, gratuitement. Vos fichiers portent alors
 2. Cliquez sur « Acheter une clé », complétez le message et envoyez-le à [didehhoch38@gmail.com](mailto:didehhoch38@gmail.com).
 3. Collez la clé reçue et cliquez sur « Activer ».
 
-Une clé marche sur un seul ordinateur. [Le guide complet de l'activation](docs/activation.md)
+Une clé marche sur un seul appareil. [Le guide complet de l'activation](docs/activation.md)
 
 ## Ce que Farix sait faire
 
@@ -36,7 +36,9 @@ Une clé marche sur un seul ordinateur. [Le guide complet de l'activation](docs/
 | | Ajouter votre propre filigrane, texte ou logo |
 | | Numéroter les pages |
 
-## Démarrer
+Sur Mac, Linux, Android et iPhone, « PDF en images » remplace Word en PDF et PowerPoint en PDF.
+
+## Démarrer sur Windows
 
 1. Téléchargez `Farix.exe` et rangez-le où vous voulez.
 2. Double-cliquez dessus.
@@ -55,7 +57,8 @@ Windows peut afficher « éditeur inconnu » au premier lancement : [voici pourq
 
 ## Bon à savoir
 
-- Farix demande Windows 10 ou 11, en 64 bits. Il a été essayé sur Windows 11.
+- Sur PC, Farix demande Windows 10 ou 11, en 64 bits. Il a été essayé sur Windows 11.
+- Sur [les autres appareils](docs/installation.md#mac-linux-android-et-iphone), il lui faut un navigateur récent.
 - Word en PDF et PowerPoint en PDF utilisent Microsoft Office ou, à défaut, LibreOffice. Le reste fonctionne sans.
 - PDF en PowerPoint : chaque page devient une image dans une diapositive.
 - « Modifier » ajoute des éléments par-dessus la page, sans réécrire le texte existant. « Couvrir » cache un passage mais **ne le supprime pas** du fichier.

@@ -32,6 +32,20 @@ Si l'empreinte est différente, supprimez le fichier.
 
 Demandez d'abord l'accord de votre service informatique. Si l'antivirus ou une règle de l'entreprise bloque Farix, ne désactivez rien : c'est à eux de l'autoriser.
 
+## Mac, Linux, Android et iPhone
+
+Ouvrez **[Farix dans votre navigateur](https://didehhoch38-blip.github.io/Farix-App/app/)**. Vous pouvez l'utiliser tout de suite, ou l'installer pour l'avoir avec vos autres applications :
+
+- **Android, Linux, et Mac avec Chrome ou Edge** : touchez « Installer Farix sur cet appareil ».
+- **iPhone et iPad** : dans Safari, touchez Partager, puis « Sur l'écran d'accueil ».
+- **Mac avec Safari** : menu Fichier, puis « Ajouter au Dock ».
+
+Vos fichiers ne sont pas envoyés : tout se passe sur l'appareil. Après la première ouverture, Farix marche sans internet et se met à jour tout seul.
+
+Installez Farix **avant** d'acheter une clé, puis prenez le code dans l'application installée : la clé est liée à cet appareil et à ce navigateur. Effacer les données du navigateur efface aussi la clé et change le code.
+
+Word en PDF, PowerPoint en PDF et la lecture des pages scannées existent seulement sur Windows. Un PDF de plusieurs centaines de pages peut être trop lourd pour un téléphone.
+
 ## Mettre à jour
 
 Téléchargez la nouvelle version et remplacez l'ancien `Farix.exe`. Farix ne se met pas à jour tout seul. Votre clé Farix Pro est gardée.

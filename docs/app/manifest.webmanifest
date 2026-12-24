@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Farix",
+  "short_name": "Farix",
+  "description": "Convertir et modifier ses PDF. Les fichiers restent sur l'appareil.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": ["productivity", "utilities"],
+  "icons": [
+    { "src": "icones/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/plein-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
