@@ -1,0 +1,5 @@
+# Rien que le guide : ni programme, ni clé, ni liste de clients.
+*.exe
+*.json
+*.csv
+*.txt
