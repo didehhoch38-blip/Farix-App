@@ -11,7 +11,8 @@ export async function ouvrir(octets) {
     return await pdfjs.getDocument({ data: octets.slice(), cMapUrl: ici('./lib/cmaps/'), cMapPacked: true, standardFontDataUrl: ici('./lib/standard_fonts/'), wasmUrl: ici('./lib/wasm/'), iccUrl: ici('./lib/iccs/'), isEvalSupported: false, enableXfa: false, verbosity: 0 }).promise;
   } catch (e) {
     if (e.name === 'PasswordException') throw new Souci("Ce PDF est protégé. Ouvrez-le avec son mot de passe et enregistrez une copie sans protection, si vous en avez le droit.");
-    throw new Souci("Ce fichier est abîmé, ou ce n'est pas un PDF.");
+    if (/^(InvalidPDF|MissingPDF|Format)/.test(e.name)) throw new Souci("Ce fichier est abîmé, ou ce n'est pas un PDF.");
+    throw e;
   }
 }
 

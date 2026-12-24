@@ -130,6 +130,7 @@ const raison = e => {
   console.error(e);
   if (/memory|allocation|Array buffer/i.test(e?.message)) return 'Ce fichier est trop gros pour cet appareil. Essayez sur un ordinateur.';
   if (/import|fetch|module/i.test(e?.message)) return "Farix n'a pas pu se charger en entier. Ouvrez-le une fois avec internet, puis réessayez.";
+  if (/is not a (function|constructor)|undefined is not/.test(e?.message)) return natif?.plateforme === 'Android' ? 'Ce téléphone a besoin d\'une mise à jour. Dans le Play Store, mettez à jour « Android System WebView » et Chrome.' : 'Ce navigateur est trop ancien. Mettez-le à jour, puis réessayez.';
   return "Je n'ai pas réussi à lire ce fichier.";
 };
 class Arret extends Error {}

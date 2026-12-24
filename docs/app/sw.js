@@ -1,5 +1,5 @@
 // Garde Farix sur l'appareil : après la première ouverture, il marche sans internet.
-const VERSION = 'farix-1.1.0';
+const VERSION = 'farix-1.1.1';
 const FICHIERS = [
   './', 'style.css', 'farix.js', 'commun.js', 'natif.js', 'compteur.js', 'licence.js', 'outils.js', 'lecture.js', 'miseenpage.js', 'office.js', 'marque.js', 'editeur.js', 'manifest.webmanifest', 'icones/192.png',
   'lib/pdf-lib.mjs', 'lib/pdf.min.mjs', 'lib/pdf.worker.min.mjs', 'lib/fflate.mjs', 'lib/wasm/jbig2.wasm', 'lib/wasm/openjpeg.wasm', 'lib/wasm/qcms_bg.wasm',
