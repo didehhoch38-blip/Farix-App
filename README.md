@@ -10,7 +10,7 @@ Farix convertit vos fichiers et s'occupe de vos PDF, sur Windows. Un seul petit 
 
 ## Gratuit, ou Pro sans filigrane
 
-Tous les outils marchent tout de suite, gratuitement. Vos fichiers portent alors le filigrane Farix. Avec une clé Farix Pro, le filigrane disparaît pendant un an.
+Tous les outils marchent tout de suite, gratuitement. Vos fichiers portent alors le filigrane Farix. Avec une clé Farix Pro, le filigrane disparaît pendant toute la durée de votre clé.
 
 ![À gauche, la version gratuite. À droite, Farix Pro.](docs/images/avant-apres.png)
 
@@ -19,7 +19,7 @@ Tous les outils marchent tout de suite, gratuitement. Vos fichiers portent alors
 **Pour passer à Farix Pro :**
 
 1. Ouvrez Farix et cliquez sur « Enlever le filigrane ».
-2. Copiez le code de votre ordinateur et envoyez-le à votre vendeur.
+2. Cliquez sur « Acheter une clé », complétez le message et envoyez-le à [didehhoch38@gmail.com](mailto:didehhoch38@gmail.com).
 3. Collez la clé reçue et cliquez sur « Activer ».
 
 Une clé marche sur un seul ordinateur. [Le guide complet de l'activation](docs/activation.md)

@@ -9,14 +9,15 @@
 | « Windows refuse l'accès à ce fichier ou à ce dossier » | Cliquez sur « Changer de dossier » et choisissez par exemple Documents. |
 | Word en PDF ne marche pas | Vérifiez que Microsoft Office ou LibreOffice est installé et s'ouvre sans message en attente. |
 | Le texte d'une page scannée contient des erreurs | La lecture utilise les langues installées dans Windows. Ajoutez celle du document dans Paramètres, Heure et langue. |
-| « Cette clé est faite pour un autre ordinateur » | Envoyez à votre vendeur le code affiché dans la même fenêtre : il faut une clé par ordinateur. |
+| « Cette clé est faite pour un autre ordinateur » | Envoyez-nous le code affiché dans la même fenêtre : il faut une clé par ordinateur. |
 | « Cette clé n'est pas valable » | Copiez la clé en entier, de `FARIX-` jusqu'au dernier caractère. |
-| Le filigrane est revenu | La clé dure un an. Cliquez sur « Enlever le filigrane » pour voir la date de fin et en coller une nouvelle. |
+| Le filigrane est revenu | Votre clé est terminée. Cliquez sur « Enlever le filigrane » pour voir la date de fin et en coller une nouvelle. |
+| « Ouvrir mon e-mail » n'ouvre rien | Cliquez sur « Copier le message », puis collez-le dans un e-mail. |
 | Windows ou l'antivirus bloque Farix | Voyez [Installer Farix](installation.md#windows-affiche-un-avertissement). |
 
 ## Le problème continue
 
-Écrivez à votre vendeur avec :
+Écrivez à [didehhoch38@gmail.com](mailto:didehhoch38@gmail.com) avec :
 
 - l'outil utilisé et le message affiché ;
 - votre version de Windows ;

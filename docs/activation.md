@@ -1,15 +1,18 @@
 # Activer Farix Pro
 
-Farix Pro enlève le filigrane Farix de vos fichiers pendant un an. C'est la même application : il n'y a rien d'autre à télécharger.
+Farix Pro enlève le filigrane Farix de vos fichiers, pendant toute la durée de votre clé. C'est la même application : il n'y a rien d'autre à télécharger.
 
 ![La fenêtre où coller la clé](images/cle.png)
 
 1. Ouvrez Farix sur l'ordinateur où vous allez l'utiliser.
 2. En bas de la fenêtre, cliquez sur « Enlever le filigrane ».
-3. Cliquez sur « Copier » à côté du code de cet ordinateur, et envoyez ce code à votre vendeur.
-4. Quand vous recevez votre clé, revenez dans cette fenêtre, collez-la et cliquez sur « Activer ».
+3. Cliquez sur « Acheter une clé ». Un message se prépare, avec le code de cet ordinateur.
+4. Complétez-le et envoyez-le à [didehhoch38@gmail.com](mailto:didehhoch38@gmail.com) : « Ouvrir mon e-mail » le fait pour vous, ou « Copier le message » si vous écrivez depuis un site comme Gmail.
+5. Quand vous recevez votre clé, revenez dans cette fenêtre, collez-la et cliquez sur « Activer ».
 
-Le nom « Farix Pro » s'affiche en haut, et la date de fin en bas.
+![Le message prêt à envoyer](images/acheter.png)
+
+Une fois la clé activée, le nom « Farix Pro » s'affiche en haut, et la date de fin en bas.
 
 ## Questions
 
@@ -26,12 +29,15 @@ Non. La clé se vérifie sur votre ordinateur, et Farix n'envoie rien.
 La même clé convient. Chaque personne la colle une fois dans sa session Windows.
 
 **J'ai changé d'ordinateur ou réinstallé Windows.**
-Le code a changé. Envoyez le nouveau à votre vendeur.
+Le code a changé. Envoyez-nous le nouveau.
 
 **Mes anciens fichiers ont encore le filigrane.**
 C'est normal. Refaites-les à partir des originaux.
 
-**Que se passe-t-il au bout d'un an ?**
-Farix continue de marcher, mais le filigrane revient sur les nouveaux fichiers. Pour prolonger, cliquez sur « Ma licence » et collez une nouvelle clé.
+**Quand ma clé se termine-t-elle ?**
+La date est en bas de la fenêtre. Farix vous prévient dans le dernier mois, ou plus tard si votre clé est courte. Cliquez alors sur « Renouveler ».
+
+**Que se passe-t-il après cette date ?**
+Farix continue de marcher, mais le filigrane revient sur les nouveaux fichiers. Collez une nouvelle clé pour l'enlever.
 
 Gardez votre clé pour vous, et ne la publiez pas sur cette page : tout le monde peut la lire.
