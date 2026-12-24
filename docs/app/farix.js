@@ -1,5 +1,7 @@
 import { Souci } from './commun.js';
 import * as licence from './licence.js';
+import * as compteur from './compteur.js';
+import { natif } from './natif.js';
 
 const $ = id => document.getElementById(id);
 const el = (nom, props = {}, ...enfants) => { const e = Object.assign(document.createElement(nom), props); e.append(...enfants); return e; };
@@ -140,7 +142,7 @@ async function travailler(faire) {
   montrer('encours');
   await new Promise(ok => setTimeout(ok, 30)); // laisse l'écran s'afficher
   try { await faire(); }
-  catch (e) { travailEnCours = false; if (e instanceof Arret) { if (outil) montrer('travail'); return; } bilan([], [['', raison(e)]]); }
+  catch (e) { travailEnCours = false; if (e instanceof Arret) { if (outil) montrer('travail'); else accueil(); return; } bilan([], [['', raison(e)]]); }
   travailEnCours = false;
 }
 const suivre = prefixe => async (i, n) => { if (arret) throw new Arret(); if (n > 1) $('etape').textContent = `${prefixe}${i} sur ${n}`; await new Promise(ok => setTimeout(ok)); };
@@ -153,19 +155,23 @@ $('reglages').onsubmit = e => {
   if (non) return;
   travailler(async () => {
     const marque = !licence.valide(), faits = [], rates = [];
+    let bons = 0;
     if (o.ensemble && valeurs.separe !== 'oui') {
       const l = [];
       for (const f of fichiers) l.push({ octets: await lire(f), pdf: estPdf(f) });
       faits.push({ nom: (fichiers.length === 1 ? base(fichiers[0].name) : o.ensemble) + '.pdf', ext: 'pdf', octets: await (await outils()).reunir(l, suivre('fichier '), marque) });
+      bons = 1;
     } else for (const [i, f] of fichiers.entries()) {
       try {
         const s = suivre(fichiers.length > 1 ? `${f.name}, page ` : 'page ');
         await s(1, 1);
         if (o.ensemble) faits.push({ nom: base(f.name) + '.pdf', ext: 'pdf', octets: await (await outils()).reunir([{ octets: await lire(f), pdf: false }], s, marque) });
         else for (const r of await o.faire(f, valeurs, s, marque)) faits.push({ ...r, nom: base(f.name) + r.suffixe + '.' + r.ext });
+        bons++;
       } catch (e) { if (e instanceof Arret) throw e; rates.push([f.name, raison(e)]); }
     }
     bilan(faits, rates);
+    compteur.compter(o.nom, bons);
   });
 };
 
@@ -179,13 +185,34 @@ async function modifier(f) {
     const pages = await p;
     if (!pages) { accueilOuRetour(); return; }
     await travailler(async () => bilan([{ nom: base(f.name) + ' (modifié).pdf', ext: 'pdf', octets: await (await outils()).modifier(octets, pages, !licence.valide()) }], []));
+    compteur.compter('Modifier');
   } catch (e) { bilan([], [[f.name, raison(e)]]); }
 }
 const accueilOuRetour = () => { montrer('accueil'); if (history.state) history.back(); else accueil(); };
 
+// ---- Scanner ----
+
+if (natif?.mobile) $('scanner').hidden = false;
+$('scanner').onclick = async () => {
+  let pages;
+  try { pages = await natif.scanner(); }
+  catch (e) { history.pushState({ outil: 'Scanner' }, ''); bilan([], [['', e.message || "Le scanner n'a pas pu s'ouvrir."]]); return; }
+  if (!pages.length) return;
+  history.pushState({ outil: 'Scanner' }, '');
+  outil = null;
+  await travailler(async () => {
+    const photos = [];
+    for (const u of pages) { const r = await fetch(u); if (!r.ok) throw new Souci("Les photos n'ont pas pu être relues. Recommencez le scan."); photos.push(new Uint8Array(await r.arrayBuffer())); }
+    const d = new Date(), deux = x => String(x).padStart(2, '0'), nom = `Scan Farix ${deux(d.getDate())}-${deux(d.getMonth() + 1)}-${d.getFullYear()} ${deux(d.getHours())}h${deux(d.getMinutes())}.pdf`;
+    bilan([{ nom, ext: 'pdf', octets: await (await outils()).enScan(photos, suivre('page ')) }], [], true);
+    compteur.compter('Scanner');
+  });
+};
+
 // ---- Résultats ----
 
-function enregistrer(f) {
+async function enregistrer(f, b) {
+  if (natif) { try { if (await natif.enregistrer(f) && b) b.textContent = 'Enregistré'; } catch { if (b) b.textContent = 'Pas enregistré'; } return; }
   const u = URL.createObjectURL(f);
   adresses.push(u);
   const a = el('a', { href: u, download: f.name });
@@ -193,15 +220,16 @@ function enregistrer(f) {
   a.click();
   a.remove();
 }
-const partageable = l => { try { return matchMedia('(pointer:coarse)').matches && !!navigator.canShare?.({ files: l }); } catch { return false; } };
-const partager = l => navigator.share({ files: l }).catch(() => {});
+const partageable = l => { if (natif) return natif.mobile; try { return matchMedia('(pointer:coarse)').matches && !!navigator.canShare?.({ files: l }); } catch { return false; } };
+const partager = l => (natif ? natif.partager(l) : navigator.share({ files: l })).catch(() => {});
 
-function bilan(faits, rates) {
+/** scan : le résultat vient du scanner, donc sans filigrane. */
+function bilan(faits, rates, scan = false) {
   const n = faits.length, l = faits.map(r => new File([r.octets], r.nom.replace(/[\\/:*?"<>|]/g, '-'), { type: TYPES[r.ext] })), lignes = [];
   $('bilanTitre').textContent = n && !rates.length ? "C'est fait" : n ? "C'est fait, sauf pour " + rates.length + (rates.length > 1 ? ' fichiers' : ' fichier') : "Ça n'a pas marché";
   for (const [nom, r] of rates) lignes.push(el('li', { className: 'rate' }, nom ? el('b', { textContent: nom }) : '', r));
   for (const f of l.slice(0, 100)) {
-    const r = el('div', { className: 'rang' }, el('button', { type: 'button', className: n === 1 ? 'principal' : '', textContent: 'Enregistrer', onclick: () => enregistrer(f) }));
+    const r = el('div', { className: 'rang' }, el('button', { type: 'button', className: n === 1 ? 'principal' : '', textContent: 'Enregistrer', onclick: e => enregistrer(f, e.currentTarget) }));
     if (partageable([f])) r.append(el('button', { type: 'button', textContent: 'Partager', onclick: () => partager([f]) }));
     lignes.push(el('li', {}, el('b', { textContent: f.name }), el('small', { className: 'doux', textContent: taille(f.size) }), r));
   }
@@ -209,7 +237,12 @@ function bilan(faits, rates) {
   $('bilanTous').replaceChildren(...(n > 1 ? [el('button', { type: 'button', className: 'principal', textContent: 'Tout enregistrer (zip)', onclick: () => toutZip(l) }), ...(n <= 20 && partageable(l) ? [el('button', { type: 'button', textContent: 'Tout partager', onclick: () => partager(l) })] : [])] : []));
   const rappel = licence.rappel(), d = $('bilanLicence');
   d.replaceChildren();
-  if (n && (rappel || !licence.valide())) d.append(rappel || (n === 1 ? 'Ce fichier porte le filigrane Farix.' : 'Ces fichiers portent le filigrane Farix.'), el('br'), el('button', { type: 'button', className: 'lien', textContent: rappel ? 'Renouveler' : 'Enlever le filigrane', onclick: demanderCle }));
+  $('suite').hidden = !(scan && n);
+  if (scan && n) {
+    $('suite').querySelector('.rang').replaceChildren(...[['Modifier', 'Signer ou écrire'], ['Protéger', 'Protéger'], ['Réunir', 'Réunir']].map(([o, t]) => el('button', { type: 'button', textContent: t, onclick: () => { ouvrirOutil(OUTILS.find(x => x.nom === o)); recevoir(l); } })));
+    $('suiteAide').textContent = licence.valide() ? '' : 'Le scan est gratuit et sans filigrane. Ces autres outils ajoutent le filigrane Farix en version gratuite.';
+  }
+  if (n && !scan && (rappel || !licence.valide())) d.append(rappel || (n === 1 ? 'Ce fichier porte le filigrane Farix.' : 'Ces fichiers portent le filigrane Farix.'), el('br'), el('button', { type: 'button', className: 'lien', textContent: rappel ? 'Renouveler' : 'Enlever le filigrane', onclick: demanderCle }));
   montrer('bilan');
   $('bilanTitre').focus();
 }
@@ -237,7 +270,7 @@ async function copier(t, bouton, dit) {
 async function demanderCle() {
   const pro = licence.valide(), p = licence.phrase();
   $('dTitre').textContent = pro ? 'Farix Pro est activé' : 'Enlever le filigrane';
-  $('dTexte').textContent = pro ? p + '\nPour la prolonger, demandez une nouvelle clé, puis collez-la ici.' : (p ? p + '\n' : '') + 'Avec Farix Pro, vos fichiers sortent sans filigrane. Cliquez sur « Acheter une clé » pour en demander une, puis collez ici celle que vous recevez. Elle est faite pour cet appareil et ce navigateur.';
+  $('dTexte').textContent = pro ? p + '\nPour la prolonger, demandez une nouvelle clé, puis collez-la ici.' : (p ? p + '\n' : '') + 'Avec Farix Pro, vos fichiers sortent sans filigrane. Cliquez sur « Acheter une clé » pour en demander une, puis collez ici celle que vous recevez. Elle est faite pour cet appareil' + (natif ? '.' : ' et ce navigateur.');
   $('dCode').textContent = await licence.appareil();
   $('dAcheter').textContent = p ? 'Renouveler ma clé' : 'Acheter une clé';
   $('dCle').value = $('dSouci').textContent = '';
@@ -257,19 +290,26 @@ $('dAcheter').onclick = async () => {
   const encore = !!licence.phrase();
   $('aTitre').textContent = encore ? 'Renouveler ma clé' : 'Acheter une clé';
   $('aAdresse').textContent = licence.CONTACT;
-  $('aTexte').value = `Bonjour,\n\nJe voudrais ${encore ? 'renouveler ma' : 'acheter une'} clé Farix Pro.\n\nNom : \nEntreprise (vide pour un particulier) : \nNombre d'appareils : 1\nCode de cet appareil : ${await licence.appareil()}\n\nMerci.`;
+  $('aTexte').value = `Bonjour,\n\nJe voudrais ${encore ? 'renouveler ma' : 'acheter une'} clé Farix Pro.\n\nNom : \nEntreprise (vide pour un particulier) : \nNombre d'appareils : 1\nCode de cet appareil : ${await licence.appareil()}${natif ? ' (' + natif.plateforme + ')' : ''}\n\nMerci.`;
   $('aDit').textContent = '';
   $('dLicence').close();
   $('dAchat').showModal();
 };
 $('aCopier').onclick = () => copier($('aTexte').value, null, $('aDit'));
-$('aOuvrir').onclick = () => { location.href = 'mailto:' + licence.CONTACT + '?subject=' + encodeURIComponent($('aTitre').textContent + ' Farix Pro') + '&body=' + encodeURIComponent($('aTexte').value.replace(/\n/g, '\r\n')); $('aDit').textContent = "Si rien ne s'ouvre, touchez « Copier le message »."; };
+$('aOuvrir').onclick = () => { ouvrirLien('mailto:' + licence.CONTACT + '?subject=' + encodeURIComponent($('aTitre').textContent + ' Farix Pro') + '&body=' + encodeURIComponent($('aTexte').value.replace(/\n/g, '\r\n'))); $('aDit').textContent = "Si rien ne s'ouvre, touchez « Copier le message »."; };
+
+// ---- Vie privée et liens ----
+
+const ouvrirLien = u => { if (natif) natif.ouvrir(u); else location.href = u; };
+addEventListener('click', e => { const a = natif && e.target.closest?.('a[href^="http"]'); if (a) { e.preventDefault(); natif.ouvrir(a.href); } });
+$('prive').onclick = () => { $('pCompte').checked = compteur.actif(); $('dPrive').showModal(); };
+$('pCompte').onchange = () => compteur.regler($('pCompte').checked);
 
 // ---- Installer ----
 
-const dedans = matchMedia('(display-mode: standalone)').matches || navigator.standalone, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const dedans = natif || matchMedia('(display-mode: standalone)').matches || navigator.standalone, ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 let proposition = null;
-addEventListener('beforeinstallprompt', e => { e.preventDefault(); proposition = e; $('installer').hidden = false; });
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); proposition = e; $('installer').hidden = !!natif; });
 addEventListener('appinstalled', () => { $('installer').hidden = true; });
 $('poser').onclick = () => proposition?.prompt();
 if (!dedans && ios) { $('installer').hidden = false; $('poser').hidden = true; $('poserAide').textContent = 'Pour installer Farix : dans Safari, touchez Partager, puis « Sur l\'écran d\'accueil ». Installez-le avant d\'acheter une clé.'; }
@@ -278,4 +318,5 @@ else if (!dedans && /Macintosh/.test(navigator.userAgent) && /Safari/.test(navig
 await licence.charger();
 history.replaceState(null, '');
 accueil();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+compteur.demarrer();
+if (!natif && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

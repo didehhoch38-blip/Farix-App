@@ -177,6 +177,20 @@ export async function reunir(fichiers, suivi, marque) {
   return finir(doc, marque);
 }
 
+/** Les pages photographiées, allégées, dans un PDF. Jamais de filigrane : le scanner est gratuit. */
+export async function enScan(photos, suivi) {
+  const doc = await PDFDocument.create({ updateMetadata: false });
+  for (let i = 0; i < photos.length; i++) {
+    await suivi(i + 1, photos.length);
+    const b = await lireImage(photos[i]), k = Math.min(1, 2200 / Math.max(b.width, b.height)), c = toile(b.width * k, b.height * k), d = c.getContext('2d');
+    d.imageSmoothingQuality = 'high';
+    d.drawImage(b, 0, 0, c.width, c.height);
+    b.close?.();
+    await pageImage(doc, await enOctets(c, 'image/jpeg', 0.78));
+  }
+  return finir(doc, false);
+}
+
 /** « 1-3, 5 » devient deux groupes : pages 1 à 3, puis page 5. */
 export function lirePages(t, total) {
   const r = [];

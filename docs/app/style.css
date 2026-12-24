@@ -20,6 +20,8 @@ h1:focus-visible{outline:0}
 .lien{border:0;background:none;color:var(--accent);padding:6px 0;min-height:36px;text-align:left}.lien:hover{background:none;text-decoration:underline}
 .outil{display:block;width:calc(100% + 24px);margin:0 -12px;text-align:left;border:0;background:none;padding:9px 12px;border-radius:6px;font-size:17px;line-height:1.35}
 .outil small{display:block;color:var(--doux);font-size:14px}.outil:hover{background:var(--survol);color:var(--accent)}
+#scanner{display:block;width:100%;text-align:left;background:var(--accent);border-color:var(--accent);color:var(--sur);padding:16px 18px;border-radius:10px;margin-bottom:22px}#scanner strong{display:block;font-size:18px}#scanner:hover{background:var(--accent2)}
+#suite{border-top:1px solid var(--trait);padding:14px 0 18px}#suite p{margin-top:8px}
 footer{display:flex;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid var(--trait);margin-top:22px;padding-top:12px;color:var(--doux)}
 #installer{margin-top:20px}#installer p{margin-top:8px}
 .titre{display:flex;justify-content:space-between;align-items:center;margin:6px 0 16px}

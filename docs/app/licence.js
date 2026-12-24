@@ -1,4 +1,6 @@
 // La même clé que Farix pour Windows : quelques mots et une signature, vérifiés sur l'appareil, sans rien envoyer.
+import { natif } from './natif.js';
+
 export const CONTACT = 'didehhoch38@gmail.com';
 
 // Clé publique : elle vérifie une signature mais ne permet pas d'en fabriquer.
@@ -11,10 +13,10 @@ let code = null, etat = null; // etat : { nom, fin }
 function garder(nom, v) { try { localStorage.setItem(nom, v); return true; } catch { return false; } }
 function lire(nom) { try { return localStorage.getItem(nom); } catch { return null; } }
 
-/** Le code de cet appareil, tiré d'un numéro au hasard gardé dans le navigateur. */
+/** Le code de cet appareil, tiré de son propre numéro dans une application, ou d'un numéro au hasard dans un navigateur. */
 export async function appareil() {
   if (code) return code;
-  let id = lire(ID);
+  let id = natif ? (await natif.id()).toLowerCase() : lire(ID);
   if (!id) { id = [...crypto.getRandomValues(new Uint8Array(16))].map(o => o.toString(16).padStart(2, '0')).join(''); garder(ID, id); }
   const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('Farix;' + id)));
   let s = '', n = 0;

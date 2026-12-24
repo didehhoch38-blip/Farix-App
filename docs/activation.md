@@ -23,7 +23,10 @@ Non, chaque clé est faite pour un seul appareil, ordinateur ou téléphone. Pou
 Huit lettres et chiffres calculés à partir d'un numéro de Windows ou, sur les autres appareils, d'un numéro tiré au hasard. Il ne contient ni votre nom, ni vos fichiers.
 
 **Faut-il internet ?**
-Non. La clé se vérifie sur votre ordinateur, et Farix n'envoie rien.
+Non. La clé se vérifie sur votre appareil, et aucun fichier n'est jamais envoyé.
+
+**Farix me surveille-t-il ?**
+Non. Sur téléphone, Mac, Linux et dans le navigateur, il compte seulement combien de documents sont faits avec chaque outil, sans savoir par qui. On peut l'arrêter dans « Vos fichiers et vos données ». La version Windows ne compte rien.
 
 **Nous sommes plusieurs à utiliser le même ordinateur.**
 La même clé convient. Chaque personne la colle une fois dans sa session Windows.

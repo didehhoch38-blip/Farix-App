@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' blob: data:; connect-src 'self' blob: data: https://farix-admin.didehhoch38.workers.dev; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Farix</title>
 <meta name="description" content="Convertir et modifier ses PDF sur Mac, Linux, Android et iPhone. Les fichiers restent sur l'appareil.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
@@ -20,10 +20,12 @@
 <main id="accueil">
   <header><svg viewBox="0 0 411 310" aria-hidden="true"><path d="M1,222 L65,156 C92,130 122,124 149,124 L261,124 C282,124 296,115 308,103 L410,0 L149,0 C95,2 52,40 37,87 Z M13,309 L100,221 C114,207 130,199 150,199 L269,199 L181,288 C167,302 151,309 133,309 Z"/></svg><div><h1 id="marque">Farix</h1><p>Your Files. Your Freedom.</p></div></header>
   <p class="doux" id="question">Choisissez un outil. Vos fichiers restent sur cet appareil.</p>
+  <button type="button" id="scanner" hidden><strong>Scanner un document</strong><small>Gratuit et sans filigrane</small></button>
   <div class="colonnes"><section><h2>Convertir</h2><div id="convertir"></div></section><section><h2>Travailler un PDF</h2><div id="travailler"></div></section></div>
-  <p class="doux petit">Word en PDF et PowerPoint en PDF existent seulement dans <a href="../">Farix pour Windows</a>.</p>
+  <p class="doux petit">Word en PDF et PowerPoint en PDF existent seulement dans <a href="https://didehhoch38-blip.github.io/Farix-App/">Farix pour Windows</a>.</p>
   <div id="installer" hidden><button type="button" id="poser">Installer Farix sur cet appareil</button><p class="doux petit" id="poserAide"></p></div>
   <footer><span id="etat"></span><button type="button" class="lien" id="licence"></button></footer>
+  <button type="button" class="lien petit" id="prive">Vos fichiers et vos données</button>
 </main>
 
 <main id="travail" hidden>
@@ -39,6 +41,7 @@
 <main id="bilan" hidden>
   <h1 id="bilanTitre" tabindex="-1"></h1>
   <ul id="resultats"></ul>
+  <div id="suite" hidden><h2>Et maintenant ?</h2><div class="rang"></div><p class="doux petit" id="suiteAide"></p></div>
   <div id="bilanTous" class="rang"></div>
   <div id="bilanLicence"></div>
   <button type="button" data-retour>Tous les outils</button>
@@ -63,6 +66,12 @@
 <dialog id="dAchat"><form method="dialog"><h1 id="aTitre"></h1><p>Complétez ce message et envoyez-le à cette adresse. Vous recevrez le prix, puis votre clé.</p>
   <p><strong id="aAdresse"></strong></p><label>Message<textarea id="aTexte" rows="9"></textarea></label><p id="aDit" role="status"></p>
   <div class="rang bout"><button value="non">Fermer</button><button type="button" id="aCopier">Copier le message</button><button type="button" class="principal" id="aOuvrir">Ouvrir mon e-mail</button></div></form></dialog>
+
+<dialog id="dPrive"><form method="dialog"><h1>Vos fichiers et vos données</h1>
+  <p>Vos fichiers restent sur cet appareil. Farix ne les envoie jamais, et ne sait pas qui vous êtes.</p>
+  <p>Farix compte seulement combien de documents sont faits avec chaque outil, et sur quel type d'appareil. Par exemple : « Android, Compresser, 1 ».</p>
+  <div class="ligne"><label><input type="checkbox" id="pCompte"> Aider Farix avec ce compteur anonyme</label></div>
+  <div class="rang bout"><button class="principal" value="ok">Fermer</button></div></form></dialog>
 
 <script type="module" src="farix.js"></script>
 </body>
