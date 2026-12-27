@@ -4,7 +4,7 @@
 
 Farix convertit vos fichiers et s'occupe de vos PDF, sur Windows, Mac, Linux, Android et iPhone. Vos documents ne quittent jamais votre appareil.
 
-**[Télécharger pour Windows](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix.exe)** · **[Ouvrir sur Mac, Linux, Android ou iPhone](https://didehhoch38-blip.github.io/Farix-App/app/)** · [Toutes les versions](https://github.com/didehhoch38-blip/Farix-App/releases)
+**[Télécharger pour Windows](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix.exe)** · **[Android](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Android.apk)** · **[Mac](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Mac.dmg)** · **[Linux](docs/installation.md#linux)** · **[iPhone](docs/installation.md#iphone-et-ipad)** · [Toutes les versions](https://github.com/didehhoch38-blip/Farix-App/releases)
 
 ![L'accueil de Farix](docs/images/accueil.png)
 
@@ -58,7 +58,7 @@ Windows peut afficher « éditeur inconnu » au premier lancement : [voici pourq
 ## Bon à savoir
 
 - Sur PC, Farix demande Windows 10 ou 11, en 64 bits. Il a été essayé sur Windows 11.
-- Sur [les autres appareils](docs/installation.md#mac-linux-android-et-iphone), il lui faut un navigateur récent.
+- Sur [les autres appareils](docs/installation.md#android), voyez le guide d'installation.
 - Word en PDF et PowerPoint en PDF utilisent Microsoft Office ou, à défaut, LibreOffice. Le reste fonctionne sans.
 - PDF en PowerPoint : chaque page devient une image dans une diapositive.
 - « Modifier » ajoute des éléments par-dessus la page, sans réécrire le texte existant. « Couvrir » cache un passage mais **ne le supprime pas** du fichier.

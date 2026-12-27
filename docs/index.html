@@ -37,7 +37,7 @@ p{margin:0 0 16px;max-width:62ch}
 .bouton:hover{background:var(--bleu2)}
 .petit,.haut .petit{font-size:15px;color:var(--doux);margin:14px 0 0}
 .choix{display:flex;flex-wrap:wrap;gap:12px}.autre{background:none;color:var(--bleu);box-shadow:inset 0 0 0 2px var(--bleu)}.autre:hover{background:var(--clair)}
-@media(pointer:coarse){.autre{order:-1;background:var(--bleu);color:#fff}.autre:hover{background:var(--bleu2)}.pc{background:none;color:var(--bleu);box-shadow:inset 0 0 0 2px var(--bleu)}.pc:hover{background:var(--clair)}}
+.appareils{border-top:1px solid var(--trait);margin-top:28px}.appareils div{display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:center;padding:16px 0;border-bottom:1px solid var(--trait)}.appareils span{color:var(--doux);font-size:16px}@media(max-width:700px){.appareils div{grid-template-columns:1fr;gap:6px}}
 section{padding:76px 0;border-top:1px solid var(--trait)}
 .outils{display:grid;grid-template-columns:1fr 1.35fr;gap:56px;margin-top:34px}
 .outils ul{list-style:none;margin:0;padding:0}
@@ -76,13 +76,26 @@ footer{padding:36px 0 56px;border-top:1px solid var(--trait);color:var(--doux);f
 <div>
 <h1>Vos PDF restent chez vous</h1>
 <p>Convertir un PDF en Word, réunir des fichiers, signer, compresser. Farix fait tout sur votre appareil : vos documents ne partent jamais sur internet.</p>
-<div class="choix"><a class="bouton pc" href="https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix.exe">Télécharger pour Windows</a><a class="bouton autre" href="app/">Ouvrir sur Mac, Linux, Android ou iPhone</a></div>
-<p class="petit">Gratuit avec le filigrane Farix. Sur Windows 10 et 11, un seul fichier de 0,3 Mo, rien à installer. Ailleurs, il s'ouvre dans le navigateur.</p>
+<div class="choix"><a class="bouton" id="principal" href="https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix.exe">Télécharger pour Windows</a><a class="bouton autre" href="#telecharger">Tous les appareils</a></div>
+<p class="petit">Gratuit avec le filigrane Farix. Sur Android, le scanner est gratuit et sans filigrane.</p>
 </div>
 <img src="images/accueil.png" width="1058" height="1039" alt="La fenêtre de Farix avec ses 15 outils">
 </div>
 </main>
 </div>
+
+<section id="telecharger"><div class="page">
+<h2>Pour chaque appareil</h2>
+<p>Farix travaille sur l'appareil lui-même. Vos fichiers ne sont jamais envoyés.</p>
+<div class="appareils">
+<div><strong>Windows</strong><span>Windows 10 et 11, rien à installer</span><a href="https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix.exe">Farix.exe</a></div>
+<div><strong>Android</strong><span>Android 8 et plus, avec le scanner</span><a href="https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Android.apk">Farix-Android.apk</a></div>
+<div><strong>Mac</strong><span>macOS 13.3 et plus, puces Apple et Intel</span><a href="https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Mac.dmg">Farix-Mac.dmg</a></div>
+<div><strong>Linux</strong><span>Ubuntu 22.04, Debian 12, Fedora et autres, en 64 bits</span><span><a href="https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Linux.deb">deb</a> · <a href="https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Linux.rpm">rpm</a> · <a href="https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Linux.AppImage">AppImage</a></span></div>
+<div><strong>iPhone, iPad</strong><span>L'application n'est pas encore disponible. En attendant, Farix s'ouvre dans Safari, sans le scanner.</span><a href="app/">Ouvrir dans Safari</a></div>
+</div>
+<p class="petit"><a href="https://github.com/didehhoch38-blip/Farix-App/blob/main/docs/installation.md">Comment installer, appareil par appareil</a></p>
+</div></section>
 
 <section id="outils"><div class="page">
 <h2>15 outils dans une seule fenêtre</h2>
@@ -121,9 +134,17 @@ footer{padding:36px 0 56px;border-top:1px solid var(--trait);color:var(--doux);f
 <details><summary>Windows affiche « éditeur inconnu ». Est-ce normal ?</summary><p>Oui. Farix n'a pas encore de certificat de signature. <a href="https://github.com/didehhoch38-blip/Farix-App/blob/main/docs/installation.md#windows-affiche-un-avertissement">Le guide</a> montre comment vérifier que votre fichier est le bon. Sur un PC de travail, demandez d'abord à votre service informatique.</p></details>
 <details><summary>Faut-il Microsoft Office ?</summary><p>Seulement sur Windows, pour Word en PDF et PowerPoint en PDF. LibreOffice, qui est gratuit, convient aussi. Les 13 autres outils marchent sans.</p></details>
 <details><summary>Une clé marche-t-elle sur plusieurs appareils ?</summary><p>Non, chaque clé est faite pour un seul ordinateur ou un seul téléphone.</p></details>
-<details><summary>Comment l'installer sur un téléphone, un Mac ou Linux ?</summary><p><a href="app/">Ouvrez Farix</a> dans votre navigateur. Sur Android, Linux et avec Chrome ou Edge, touchez « Installer Farix ». Sur iPhone, dans Safari, touchez Partager, puis « Sur l'écran d'accueil ». Après la première ouverture, il marche sans internet.</p></details>
+<details><summary>Le scanner est-il vraiment gratuit ?</summary><p>Oui, dans l'application Android : photographiez vos pages, Farix les redresse et en fait un PDF sans filigrane. Seuls les autres outils ajoutent le filigrane en version gratuite.</p></details>
+<details><summary>Que sait Farix de moi ?</summary><p>Rien. Sur téléphone, Mac, Linux et dans le navigateur, il compte seulement combien de documents sont faits avec chaque outil, sans savoir par qui. On peut arrêter ce compteur dans « Vos fichiers et vos données ».</p></details>
 </div></section>
 
 <div class="page"><footer><span>Farix. Your Files. Your Freedom.</span><a href="https://github.com/didehhoch38-blip/Farix-App">Guides et versions</a><a href="mailto:didehhoch38@gmail.com">didehhoch38@gmail.com</a></footer></div>
+<script>
+(function(){var a=navigator.userAgent,b=document.getElementById('principal'),d='https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/';
+if(/Android/.test(a)){b.href=d+'Farix-Android.apk';b.textContent='Télécharger pour Android'}
+else if(/iPhone|iPad/.test(a)||(/Macintosh/.test(a)&&navigator.maxTouchPoints>1)){b.href='app/';b.textContent='Ouvrir sur iPhone'}
+else if(/Macintosh/.test(a)){b.href=d+'Farix-Mac.dmg';b.textContent='Télécharger pour Mac'}
+else if(/Linux/.test(a)){b.href='#telecharger';b.textContent='Télécharger pour Linux'}})();
+</script>
 </body>
 </html>
