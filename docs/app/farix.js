@@ -194,10 +194,7 @@ const accueilOuRetour = () => { montrer('accueil'); if (history.state) history.b
 // ---- Scanner ----
 
 if (natif?.mobile) $('scanner').hidden = false;
-$('scanner').onclick = async () => {
-  let pages;
-  try { pages = await natif.scanner(); }
-  catch (e) { history.pushState({ outil: 'Scanner' }, ''); bilan([], [['', e.message || "Le scanner n'a pas pu s'ouvrir."]]); return; }
+async function enPdf(pages) {
   if (!pages.length) return;
   history.pushState({ outil: 'Scanner' }, '');
   outil = null;
@@ -208,6 +205,12 @@ $('scanner').onclick = async () => {
     bilan([{ nom, ext: 'pdf', octets: await (await outils()).enScan(photos, suivre('page ')) }], [], true);
     compteur.compter('Scanner');
   });
+}
+$('scanner').onclick = async () => {
+  let pages;
+  try { pages = await natif.scanner(); }
+  catch (e) { history.pushState({ outil: 'Scanner' }, ''); bilan([], [['', e.message || "Le scanner n'a pas pu s'ouvrir."]]); return; }
+  await enPdf(pages);
 };
 
 // ---- Résultats ----
@@ -321,3 +324,5 @@ history.replaceState(null, '');
 accueil();
 compteur.demarrer();
 if (!natif && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+natif?.scanPerdu().then(enPdf).catch(() => {});

@@ -43,5 +43,7 @@ export const natif = p ? {
   partager: async l => { await appel('partager', await confier(l)); },
   appel,
   /** Les adresses des pages photographiées ; vide si la personne a renoncé. */
-  scanner: async () => JSON.parse(await appel('scanner', '') || '[]')
+  scanner: async () => JSON.parse(await appel('scanner', '') || '[]'),
+  /** Un scan terminé pendant qu'Android avait fermé Farix pour libérer de la mémoire. */
+  scanPerdu: async () => p === 'Android' ? JSON.parse(await appel('scanperdu', '') || '[]') : []
 } : null;
