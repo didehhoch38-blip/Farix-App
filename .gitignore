@@ -3,3 +3,6 @@
 *.json
 *.csv
 *.txt
+# Sauf l'annonce signée des nouvelles versions, faite pour être lue par tous.
+!docs/version.txt
+!docs/version-essai.txt
