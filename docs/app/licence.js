@@ -1,7 +1,7 @@
 // La même clé que Farix pour Windows : quelques mots et une signature, vérifiés sur l'appareil, sans rien envoyer.
 import { natif } from './natif.js';
 
-export const CONTACT = 'didehhoch38@gmail.com';
+export const CONTACT = 'farix.support@gmail.com';
 
 // Clé publique : elle vérifie une signature mais ne permet pas d'en fabriquer.
 const X = 'Y77anB-RTUZirg9HXXE0iQhdJSRKK9FD8zMfd76BjSg', Y = 'm7jzus9su6f2mVGqHcpTrV9-4q4CEYXBY_cEzPBbOiU';

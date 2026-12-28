@@ -7,7 +7,7 @@ Farix Pro enlève le filigrane Farix de vos fichiers, pendant toute la durée de
 1. Ouvrez Farix sur l'ordinateur où vous allez l'utiliser.
 2. En bas de la fenêtre, cliquez sur « Enlever le filigrane ».
 3. Cliquez sur « Acheter une clé ». Un message se prépare, avec le code de cet ordinateur.
-4. Complétez-le et envoyez-le à [didehhoch38@gmail.com](mailto:didehhoch38@gmail.com) : « Ouvrir mon e-mail » le fait pour vous, ou « Copier le message » si vous écrivez depuis un site comme Gmail.
+4. Complétez-le et envoyez-le à [farix.support@gmail.com](mailto:farix.support@gmail.com) : « Ouvrir mon e-mail » le fait pour vous, ou « Copier le message » si vous écrivez depuis un site comme Gmail.
 5. Quand vous recevez votre clé, revenez dans cette fenêtre, collez-la et cliquez sur « Activer ».
 
 ![Le message prêt à envoyer](images/acheter.png)

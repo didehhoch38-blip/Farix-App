@@ -19,7 +19,7 @@ Tous les outils marchent tout de suite, gratuitement. Vos fichiers portent alors
 **Pour passer à Farix Pro :**
 
 1. Ouvrez Farix et cliquez sur « Enlever le filigrane ».
-2. Cliquez sur « Acheter une clé », complétez le message et envoyez-le à [didehhoch38@gmail.com](mailto:didehhoch38@gmail.com).
+2. Cliquez sur « Acheter une clé », complétez le message et envoyez-le à [farix.support@gmail.com](mailto:farix.support@gmail.com).
 3. Collez la clé reçue et cliquez sur « Activer ».
 
 Une clé marche sur un seul appareil. [Le guide complet de l'activation](docs/activation.md)

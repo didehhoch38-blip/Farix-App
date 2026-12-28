@@ -17,7 +17,7 @@
 
 ## Le problème continue
 
-Écrivez à [didehhoch38@gmail.com](mailto:didehhoch38@gmail.com) avec :
+Écrivez à [farix.support@gmail.com](mailto:farix.support@gmail.com) avec :
 
 - l'outil utilisé et le message affiché ;
 - votre version de Windows ;
