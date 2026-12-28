@@ -25,7 +25,7 @@ export async function appareil() {
   return code = s.slice(0, 4) + '-' + s.slice(4);
 }
 
-const octets = s => { s = s.replaceAll('.', '+').replaceAll('_', '/'); return Uint8Array.from(atob(s.padEnd(Math.ceil(s.length / 4) * 4, '=')), c => c.charCodeAt(0)); };
+export const octets = s => { s = s.replaceAll('.', '+').replaceAll('_', '/'); return Uint8Array.from(atob(s.padEnd(Math.ceil(s.length / 4) * 4, '=')), c => c.charCodeAt(0)); };
 
 async function examiner(cle) {
   try {

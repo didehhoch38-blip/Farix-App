@@ -73,7 +73,16 @@ Prenez le code pour acheter une clé dans l'application elle-même : la clé est
 
 ## Mettre à jour
 
-Téléchargez la nouvelle version et remplacez l'ancien `Farix.exe`. Farix ne se met pas à jour tout seul. Votre clé Farix Pro est gardée.
+Depuis la version 3.3.0, Farix regarde à l'ouverture si une version plus récente existe. Si c'est le cas, cliquez sur « Mettre à jour » : votre clé et vos réglages restent en place.
+
+- **Windows, Mac et AppImage** : Farix se remplace, puis se rouvre.
+- **Android** : Android demande votre accord. La première fois, autorisez Farix à installer sa mise à jour.
+- **Linux (deb et rpm)** : le système demande votre mot de passe.
+- **Microsoft Store et navigateur** : la mise à jour se fait toute seule.
+
+Farix n'installe qu'un fichier signé par nous. Rien ne s'installe sans votre accord, et rien n'est envoyé.
+
+**Si votre version est plus ancienne que la 3.3.0**, téléchargez Farix une dernière fois et remplacez l'ancien. Votre clé reste valable.
 
 ## Supprimer
 

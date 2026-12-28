@@ -1,4 +1,5 @@
 import { Souci } from './commun.js';
+import * as maj from './maj.js';
 import * as licence from './licence.js';
 import * as compteur from './compteur.js';
 import { natif } from './natif.js';
@@ -326,3 +327,18 @@ compteur.demarrer();
 if (!natif && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 natif?.scanPerdu().then(enPdf).catch(() => {});
+
+// ---- Nouvelle version ----
+
+const nouvelle = await maj.chercher();
+if (nouvelle) {
+  const sur = natif.plateforme === 'Android';
+  $('majTexte').textContent = `Farix ${nouvelle.version} est disponible.`;
+  $('maj').hidden = false;
+  $('majFaire').onclick = async () => {
+    $('majFaire').disabled = true;
+    $('majTexte').textContent = 'Téléchargement…';
+    try { $('majTexte').textContent = await maj.installer(nouvelle) || (sur ? 'Suivez les indications d\'Android pour terminer.' : 'Farix va se rouvrir.'); if (sur) $('majFaire').disabled = false; }
+    catch (e) { $('majTexte').textContent = e.message; $('majFaire').textContent = 'Réessayer'; $('majFaire').disabled = false; }
+  };
+}
