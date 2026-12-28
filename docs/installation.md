@@ -44,7 +44,7 @@ Il faut Android 8 ou plus récent.
 2. Ouvrez le fichier. Android demande la première fois si vous autorisez votre navigateur à installer des applications, car Farix n'est pas encore dans le Play Store.
 3. Touchez « Installer ». Vous pouvez ensuite retirer cette autorisation dans les réglages.
 
-Le scanner a besoin des services Google Play, présents sur la plupart des téléphones. Au premier scan, il lui faut internet pour télécharger ses éléments ; ensuite, il marche sans connexion. Si Farix demande une mise à jour, mettez à jour « Android System WebView » et Chrome dans le Play Store.
+Le scanner a besoin des services Google Play, présents sur la plupart des téléphones. Au premier scan, il lui faut internet pour télécharger ses éléments ; ensuite, il marche en général sans connexion. Si Farix demande une mise à jour, mettez à jour « Android System WebView » et Chrome dans le Play Store.
 
 ## iPhone et iPad
 
