@@ -28,6 +28,10 @@ Le résultat doit être le même que l'empreinte SHA-256 écrite dans la version
 
 Si l'empreinte est différente, supprimez le fichier.
 
+### « Le Contrôle intelligent des applications a bloqué une application »
+
+Sur certains ordinateurs Windows 11, cette protection refuse les programmes sans certificat, et il n'y a pas de bouton pour continuer. Ne la désactivez pas : ouvrez plutôt [Farix dans Edge ou Chrome](https://didehhoch38-blip.github.io/Farix-App/app/), puis cliquez sur « Installer Farix sur cet appareil ». Vos fichiers restent aussi sur l'ordinateur. Word en PDF, PowerPoint en PDF et la lecture des pages scannées n'y sont pas.
+
 ## Sur un ordinateur de travail
 
 Demandez d'abord l'accord de votre service informatique. Si l'antivirus ou une règle de l'entreprise bloque Farix, ne désactivez rien : c'est à eux de l'autoriser.
