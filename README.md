@@ -4,7 +4,7 @@
 
 Farix convertit vos fichiers et s'occupe de vos PDF, sur Windows, Mac, Linux, Android et iPhone. Vos documents ne quittent jamais votre appareil.
 
-**[Télécharger pour Windows](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix.exe)** · **[Android](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Android.apk)** · **[Mac](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Mac.dmg)** · **[Linux](docs/installation.md#linux)** · **[iPhone](docs/installation.md#iphone-et-ipad)** · [Toutes les versions](https://github.com/didehhoch38-blip/Farix-App/releases)
+**[Windows, dans le Microsoft Store](https://apps.microsoft.com/detail/9nwbr8ppdq17)** · **[Farix.exe](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix.exe)** · **[Android](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Android.apk)** · **[Mac](https://github.com/didehhoch38-blip/Farix-App/releases/latest/download/Farix-Mac.dmg)** · **[Linux](docs/installation.md#linux)** · **[iPhone](docs/installation.md#iphone-et-ipad)** · [Toutes les versions](https://github.com/didehhoch38-blip/Farix-App/releases)
 
 ![L'accueil de Farix](docs/images/accueil.png)
 
@@ -40,13 +40,13 @@ Sur Mac, Linux, Android et iPhone, « PDF en images » remplace Word en PDF et P
 
 ## Démarrer sur Windows
 
-1. Téléchargez `Farix.exe` et rangez-le où vous voulez.
-2. Double-cliquez dessus.
+1. Installez [Farix depuis le Microsoft Store](https://apps.microsoft.com/detail/9nwbr8ppdq17).
+2. Ouvrez-le depuis le menu Démarrer.
 3. Glissez un fichier dans la fenêtre et choisissez un outil.
 
 Le résultat arrive à côté du fichier d'origine, qui n'est jamais modifié.
 
-Windows peut afficher « éditeur inconnu » au premier lancement : [voici pourquoi et quoi faire](docs/installation.md#windows-affiche-un-avertissement).
+Vous préférez un simple fichier ? Prenez `Farix.exe`. Windows peut alors afficher « éditeur inconnu » au premier lancement : [voici pourquoi et quoi faire](docs/installation.md#windows-affiche-un-avertissement).
 
 ## Guides
 

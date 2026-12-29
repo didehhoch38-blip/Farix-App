@@ -6,7 +6,11 @@
 - .NET Framework 4.8, déjà présent sur Windows 11 et sur les versions récentes de Windows 10
 - Microsoft Office ou LibreOffice, seulement pour Word en PDF et PowerPoint en PDF
 
-## Télécharger
+## Depuis le Microsoft Store
+
+C'est le plus simple : ouvrez [Farix dans le Microsoft Store](https://apps.microsoft.com/detail/9nwbr8ppdq17) et cliquez sur « Télécharger » ou « Installer ». Windows n'affiche pas d'avertissement et les mises à jour se font toutes seules.
+
+## Sans le Store, avec Farix.exe
 
 1. Ouvrez la [dernière version](https://github.com/didehhoch38-blip/Farix-App/releases/latest).
 2. Sous « Assets », cliquez sur `Farix.exe`.
@@ -16,7 +20,7 @@ Il n'y a rien à installer. Double-cliquez sur `Farix.exe` pour l'ouvrir.
 
 ## Windows affiche un avertissement
 
-Farix n'a pas de certificat de signature. Windows peut donc afficher « Windows a protégé votre ordinateur » ou « éditeur inconnu ».
+Cela concerne seulement `Farix.exe`, qui n'a pas de certificat de signature. La version du Microsoft Store est signée par Microsoft. Avec `Farix.exe`, Windows peut afficher « Windows a protégé votre ordinateur » ou « éditeur inconnu ».
 
 Avant d'aller plus loin, vérifiez que le fichier vient bien de cette page. Dans PowerShell, depuis le dossier du fichier :
 
@@ -30,7 +34,7 @@ Si l'empreinte est différente, supprimez le fichier.
 
 ### « Le Contrôle intelligent des applications a bloqué une application »
 
-Sur certains ordinateurs Windows 11, cette protection refuse les programmes sans certificat, et il n'y a pas de bouton pour continuer. Ne la désactivez pas : ouvrez plutôt [Farix dans Edge ou Chrome](https://didehhoch38-blip.github.io/Farix-App/app/), puis cliquez sur « Installer Farix sur cet appareil ». Vos fichiers restent aussi sur l'ordinateur. Word en PDF, PowerPoint en PDF et la lecture des pages scannées n'y sont pas.
+Sur certains ordinateurs Windows 11, cette protection refuse les programmes sans certificat, et il n'y a pas de bouton pour continuer. Ne la désactivez pas : installez plutôt [Farix depuis le Microsoft Store](https://apps.microsoft.com/detail/9nwbr8ppdq17).
 
 ## Sur un ordinateur de travail
 
@@ -86,4 +90,6 @@ Farix n'installe qu'un fichier signé par nous. Rien ne s'installe sans votre ac
 
 ## Supprimer
 
-Supprimez `Farix.exe`. Si vous aviez activé Farix Pro, votre clé reste dans le dossier `%APPDATA%\Farix`, que vous pouvez supprimer aussi.
+**Version du Microsoft Store** : clic droit sur Farix dans le menu Démarrer, puis « Désinstaller ». Gardez votre clé quelque part : vous pourrez la remettre sur le même ordinateur.
+
+**Farix.exe** : supprimez le fichier. Si vous aviez activé Farix Pro, votre clé reste dans le dossier `%APPDATA%\Farix`, que vous pouvez supprimer aussi.
